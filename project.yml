@@ -55,6 +55,7 @@ targets:
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         ENABLE_PREVIEWS: YES
+        TARGETED_DEVICE_FAMILY: "1"
 
   BoykotDedektifiTests:
     type: bundle.unit-test

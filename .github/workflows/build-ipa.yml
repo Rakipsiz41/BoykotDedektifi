@@ -119,15 +119,22 @@ jobs:
           ICON_NAME="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIconName' "$APP_PATH/Info.plist")"
           DATA_URL_IN_APP="$(/usr/libexec/PlistBuddy -c 'Print :BoykotDataURL' "$APP_PATH/Info.plist")"
           CAMERA_TEXT="$(/usr/libexec/PlistBuddy -c 'Print :NSCameraUsageDescription' "$APP_PATH/Info.plist")"
+          DEVICE_FAMILIES="$(/usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily' "$APP_PATH/Info.plist" | tr -d '[:space:]')"
 
           echo "Bundle ID: $BUNDLE_ID"
           echo "Background task: $TASK_ID"
           echo "Icon: $ICON_NAME"
           echo "Data URL: $DATA_URL_IN_APP"
+          echo "Device families: $DEVICE_FAMILIES"
 
           test "$TASK_ID" = "$BUNDLE_ID.refresh"
           test "$ICON_NAME" = "AppIcon"
           test -n "$CAMERA_TEXT"
+          # iPhone only: UIDeviceFamily must be exactly {1}, never {1,2}.
+          case "$DEVICE_FAMILIES" in
+            "Array{1}") ;;
+            *) echo "::error::Uygulama yalnızca iPhone için derlenmeli (UIDeviceFamily=$DEVICE_FAMILIES)."; exit 1 ;;
+          esac
           case "$DATA_URL_IN_APP" in
             https://*) ;;
             *) echo "::error::BoykotDataURL derlemeye enjekte edilmemiş."; exit 1 ;;
