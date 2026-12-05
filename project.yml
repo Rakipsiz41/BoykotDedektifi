@@ -1,0 +1,88 @@
+name: BoykotDedektifi
+
+options:
+  bundleIdPrefix: com.boykot
+  deploymentTarget:
+    iOS: "15.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: false
+  xcodeVersion: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+    SWIFT_EMIT_LOC_STRINGS: NO
+    CLANG_ENABLE_MODULES: YES
+    BOYKOT_DATA_URL: ""
+  configs:
+    Debug:
+      ENABLE_TESTABILITY: YES
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+    Release:
+      SWIFT_COMPILATION_MODE: wholemodule
+
+targets:
+  BoykotDedektifi:
+    type: application
+    platform: iOS
+    sources:
+      - path: BoykotDedektifi
+        excludes:
+          - "Resources/Info.plist"
+          - "Resources/brands.json"
+          - "Resources/PrivacyInfo.xcprivacy"
+      - path: BoykotDedektifi/Resources/brands.json
+        buildPhase: resources
+      - path: BoykotDedektifi/Resources/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: BoykotDedektifi
+        PRODUCT_BUNDLE_IDENTIFIER: com.boykot.dedektifi
+        INFOPLIST_FILE: BoykotDedektifi/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        ENABLE_PREVIEWS: YES
+
+  BoykotDedektifiTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: BoykotDedektifiTests
+    dependencies:
+      - target: BoykotDedektifi
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.boykot.dedektifi.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/BoykotDedektifi.app/BoykotDedektifi"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @loader_path/Frameworks"
+
+schemes:
+  BoykotDedektifi:
+    build:
+      targets:
+        BoykotDedektifi: all
+        BoykotDedektifiTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - name: BoykotDedektifiTests
+    archive:
+      config: Release
