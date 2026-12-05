@@ -35,8 +35,7 @@ struct UpdateBanner: View {
 
             if let retry, isError {
                 Button("Dene", action: retry)
-                    .font(.footnote)
-                    .fontWeight(.semibold)
+                    .font(.footnote.weight(.semibold))
                     .foregroundColor(.boycottRed)
             }
         }

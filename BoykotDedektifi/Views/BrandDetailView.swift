@@ -143,8 +143,7 @@ struct BrandDetailView: View {
                     Image(systemName: "arrow.up.right")
                         .font(.caption)
                 }
-                .font(.subheadline)
-                .fontWeight(.semibold)
+                .font(.subheadline.weight(.semibold))
                 .foregroundColor(.white)
                 .padding(14)
                 .background(Color.boycottRed)
