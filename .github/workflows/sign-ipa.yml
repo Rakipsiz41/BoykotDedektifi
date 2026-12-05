@@ -51,10 +51,27 @@ jobs:
             exit 1
           fi
 
-      - name: Select Xcode 26
+      - name: Select newest Xcode 26
         run: |
-          if compgen -G "/Applications/Xcode_26*.app" > /dev/null; then
-            sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | head -n 1)"
+          # The runner image ships several Xcode 26 builds but only the newer
+          # ones have matching simulator runtimes installed. Pick the highest
+          # version instead of the alphabetically first one (26.0.1).
+          XCODE_APP="$(python3 - <<'PY'
+          import glob
+          import os
+          import re
+
+          candidates = []
+          for path in glob.glob("/Applications/Xcode_26*.app"):
+              match = re.search(r"Xcode_(\d+(?:\.\d+)*)\.app$", os.path.basename(path))
+              if match:
+                  version = tuple(int(part) for part in match.group(1).split("."))
+                  candidates.append((version, path))
+          print(max(candidates)[1] if candidates else "")
+          PY
+          )"
+          if [ -n "$XCODE_APP" ]; then
+            sudo xcode-select -s "$XCODE_APP"
           fi
           xcodebuild -version
 
